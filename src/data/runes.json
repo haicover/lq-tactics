@@ -1,0 +1,281 @@
+[
+  {
+    "id": "am-kich",
+    "name": "Ám Kích",
+    "branch": "Rừng Nguyên Sinh",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/am-kich.png",
+    "desc": "Cấp I: Gia tăng sát thương cho đòn đánh hoặc chiêu đầu tiên khi tấn công từ trong bụi cỏ."
+  },
+  {
+    "id": "bi-quyet",
+    "name": "Bí Quyết",
+    "branch": "Tháp Quang Minh",
+    "tier": "minor",
+    "level": 2,
+    "icon": "/aov/runes/bi-quyet.png",
+    "desc": "Cấp II: Cộng thêm tỷ lệ chí mạng và gia tăng công phép nhận được từ trang bị."
+  },
+  {
+    "id": "bom-mau",
+    "name": "Bơm Máu",
+    "branch": "Rừng Nguyên Sinh",
+    "tier": "minor",
+    "level": 2,
+    "icon": "/aov/runes/bom-mau.png",
+    "desc": "Cấp II: Cường hóa hiệu ứng hồi máu và lá chắn tạo ra cho bản thân cùng đồng đội lân cận."
+  },
+  {
+    "id": "canh-gac",
+    "name": "Canh Gác",
+    "branch": "Rừng Nguyên Sinh",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/canh-gac.png",
+    "desc": "Cấp I: Tăng cường khả năng kiểm soát tầm nhìn ở sông và hồi phục nhẹ khi đứng trong vùng trụ."
+  },
+  {
+    "id": "chuyen-sinh",
+    "name": "Chuyển Sinh",
+    "branch": "Thành Khởi Nguyên",
+    "tier": "keystone",
+    "level": 3,
+    "icon": "/aov/runes/chuyen-sinh.png",
+    "desc": "Cấp III: Khi bị hạ gục cho phép hồi sinh ngay tại tế đàn (hồi chiêu tăng dần sau mỗi lần kích hoạt)."
+  },
+  {
+    "id": "co-thu",
+    "name": "Cố Thủ",
+    "branch": "Vực Hỗn Mang",
+    "tier": "minor",
+    "level": 2,
+    "icon": "/aov/runes/co-thu.png",
+    "desc": "Cấp II: Nhận thêm chỉ số kháng hiệu ứng, giảm thời gian chịu khống chế từ đối phương."
+  },
+  {
+    "id": "cuong-cong",
+    "name": "Cường Công",
+    "branch": "Vực Hỗn Mang",
+    "tier": "minor",
+    "level": 2,
+    "icon": "/aov/runes/cuong-cong.png",
+    "desc": "Cấp II: Gia tăng công vật lý và công phép theo cấp tướng, khuếch đại ngưỡng sát thương giữa trận."
+  },
+  {
+    "id": "du-hiep",
+    "name": "Du Hiệp",
+    "branch": "Rừng Nguyên Sinh",
+    "tier": "keystone",
+    "level": 3,
+    "icon": "/aov/runes/du-hiep.png",
+    "desc": "Cấp III: Tối ưu lối đánh đảo cánh (roam), cộng thêm tốc chạy và tài nguyên khi hỗ trợ đồng đội."
+  },
+  {
+    "id": "du-anh",
+    "name": "Dư Ảnh",
+    "branch": "Vực Hỗn Mang",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/du-anh.png",
+    "desc": "Cấp I: Dùng chiêu lướt tích cộng dồn trong 2 giây (tối đa 3), đòn đánh kế tiếp tiêu hao gây thêm sát thương."
+  },
+  {
+    "id": "dau-khi",
+    "name": "Đấu Khí",
+    "branch": "Vực Hỗn Mang",
+    "tier": "keystone",
+    "level": 3,
+    "icon": "/aov/runes/dau-khi.png",
+    "desc": "Cấp III: Tích cộng dồn khi đánh thường hoặc tung chiêu trúng địch; khi đầy tăng tốc đánh, sát thương và hút máu."
+  },
+  {
+    "id": "hap-huyet",
+    "name": "Hấp Huyết",
+    "branch": "Vực Hỗn Mang",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/hap-huyet.png",
+    "desc": "Cấp I: Hạ gục hoặc phụ hạ tướng địch giúp hồi lại lượng máu và năng lượng đã mất."
+  },
+  {
+    "id": "luyen-kim",
+    "name": "Luyện Kim",
+    "branch": "Thành Khởi Nguyên",
+    "tier": "keystone",
+    "level": 3,
+    "icon": "/aov/runes/luyen-kim.png",
+    "desc": "Cấp III: Tích cộng dồn theo thời gian; tấn công tướng địch hoặc trụ quy đổi thành vàng giúp lên đồ thần tốc."
+  },
+  {
+    "id": "ma-chu",
+    "name": "Ma Chú",
+    "branch": "Vực Hỗn Mang",
+    "tier": "keystone",
+    "level": 3,
+    "icon": "/aov/runes/ma-chu.png",
+    "desc": "Cấp III: Tung chiêu/đánh trúng tích 3 dấu ấn, phát nổ gây sát thương thích ứng theo % máu đã mất."
+  },
+  {
+    "id": "ma-hoa",
+    "name": "Ma Hỏa",
+    "branch": "Vực Hỗn Mang",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/ma-hoa.png",
+    "desc": "Cấp I: Đánh thường và tung chiêu trúng tướng địch gây thêm sát thương thích ứng theo nhịp."
+  },
+  {
+    "id": "ma-tinh",
+    "name": "Ma Tính",
+    "branch": "Vực Hỗn Mang",
+    "tier": "keystone",
+    "level": 3,
+    "icon": "/aov/runes/ma-tinh.png",
+    "desc": "Cấp III: Sau khi tung chiêu cuối lập tức giảm mạnh hồi chiêu cơ bản; hạ/phụ hạ kéo dài hiệu lực."
+  },
+  {
+    "id": "mat-ngu",
+    "name": "Mật Ngữ",
+    "branch": "Thành Khởi Nguyên",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/mat-ngu.png",
+    "desc": "Cấp I: Giảm thời gian hồi chiêu của các phép bổ trợ (giúp Tốc Biến, Thanh Tẩy, Bộc Phá sẵn sàng sớm hơn)."
+  },
+  {
+    "id": "moc-giap",
+    "name": "Mộc Giáp",
+    "branch": "Rừng Nguyên Sinh",
+    "tier": "keystone",
+    "level": 3,
+    "icon": "/aov/runes/moc-giap.png",
+    "desc": "Cấp III: Tích tầng khi đứng gần đồng đội hoặc giao tranh, gia tăng giáp và giáp phép kèm hồi máu."
+  },
+  {
+    "id": "nhay-ben",
+    "name": "Nhạy Bén",
+    "branch": "Rừng Nguyên Sinh",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/nhay-ben.png",
+    "desc": "Cấp I: Tăng tốc độ di chuyển khi đi gần bờ tường hoặc di chuyển qua khu vực rừng và sông."
+  },
+  {
+    "id": "qua-cau-bang-suong-rune",
+    "name": "Quả Cầu Băng Sương",
+    "branch": "Thành Khởi Nguyên",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/qua-cau-bang-suong-rune.png",
+    "desc": "Cấp I: Nhận một lần kích hoạt hóa vàng bất tử miễn sát thương sau phút thứ 4, kèm lá chắn khi kết thúc."
+  },
+  {
+    "id": "sieu-hoi-mau",
+    "name": "Siêu Hồi Máu",
+    "branch": "Thành Khởi Nguyên",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/sieu-hoi-mau.png",
+    "desc": "Cấp I: Nâng cấp phép Hồi Máu mặc định thành Siêu Hồi Máu, hồi tức thì lượng lớn máu và năng lượng."
+  },
+  {
+    "id": "sinh-ton",
+    "name": "Sinh Tồn",
+    "branch": "Rừng Nguyên Sinh",
+    "tier": "minor",
+    "level": 2,
+    "icon": "/aov/runes/sinh-ton.png",
+    "desc": "Cấp II: Tăng máu tối đa và cộng thêm máu khi hạ gục lính/quái rừng, tối ưu chống chịu kéo dài."
+  },
+  {
+    "id": "sung-man",
+    "name": "Sung Mãn",
+    "branch": "Tháp Quang Minh",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/sung-man.png",
+    "desc": "Cấp I: Tung chiêu hoặc đánh thường trúng tướng địch giúp hồi lại một phần năng lượng tối đa."
+  },
+  {
+    "id": "thanh-chau",
+    "name": "Thánh Châu",
+    "branch": "Tháp Quang Minh",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/thanh-chau.png",
+    "desc": "Cấp I: Tự động gia tăng giảm thời gian hồi chiêu tối đa khi trận đấu tiến về giữa và cuối game."
+  },
+  {
+    "id": "thanh-thuan",
+    "name": "Thánh Thuẫn",
+    "branch": "Tháp Quang Minh",
+    "tier": "keystone",
+    "level": 3,
+    "icon": "/aov/runes/thanh-thuan.png",
+    "desc": "Cấp III: Khi chịu sát thương lớn trong thời gian ngắn, nhận lớp lá chắn dày và hút máu phép để sinh tồn."
+  },
+  {
+    "id": "than-quang",
+    "name": "Thần Quang",
+    "branch": "Tháp Quang Minh",
+    "tier": "keystone",
+    "level": 3,
+    "icon": "/aov/runes/than-quang.png",
+    "desc": "Cấp III: Chiêu thức hoặc đòn đánh đầu tiên trúng tướng địch gọi xuống tia sấm gây thêm sát thương phép."
+  },
+  {
+    "id": "tho-san",
+    "name": "Thợ Săn",
+    "branch": "Thành Khởi Nguyên",
+    "tier": "minor",
+    "level": 2,
+    "icon": "/aov/runes/tho-san.png",
+    "desc": "Cấp II: Hạ hoặc phụ hạ mỗi tướng địch khác nhau cộng vĩnh viễn công vật lý và công phép (tối đa 6 tầng)."
+  },
+  {
+    "id": "tinh-linh",
+    "name": "Tinh Linh",
+    "branch": "Tháp Quang Minh",
+    "tier": "keystone",
+    "level": 3,
+    "icon": "/aov/runes/tinh-linh.png",
+    "desc": "Cấp III: Đòn đánh thường thứ 3 liên tiếp trúng tướng địch triệu hồi tiểu thiên thần hỗ trợ tấn công."
+  },
+  {
+    "id": "troi-buoc",
+    "name": "Trói Buộc",
+    "branch": "Rừng Nguyên Sinh",
+    "tier": "keystone",
+    "level": 3,
+    "icon": "/aov/runes/troi-buoc.png",
+    "desc": "Cấp III: Cường hóa hiệu ứng khống chế cứng trúng địch, gây thêm sát thương phép và làm suy yếu mục tiêu."
+  },
+  {
+    "id": "tuong-phan",
+    "name": "Tương Phản",
+    "branch": "Tháp Quang Minh",
+    "tier": "minor",
+    "level": 1,
+    "icon": "/aov/runes/tuong-phan.png",
+    "desc": "Cấp I: Tăng sát thương gây ra lên tướng địch nhưng đồng thời nhận thêm một phần nhỏ sát thương."
+  },
+  {
+    "id": "uy-ap",
+    "name": "Uy Áp",
+    "branch": "Thành Khởi Nguyên",
+    "tier": "minor",
+    "level": 2,
+    "icon": "/aov/runes/uy-ap.png",
+    "desc": "Cấp II: Hỗ trợ kết liễu lính nhanh hơn và thưởng thêm vàng khi tích đủ lượt dọn lính."
+  },
+  {
+    "id": "xuyen-tam",
+    "name": "Xuyên Tâm",
+    "branch": "Tháp Quang Minh",
+    "tier": "minor",
+    "level": 2,
+    "icon": "/aov/runes/xuyen-tam.png",
+    "desc": "Cấp II: Cung cấp xuyên giáp và xuyên giáp phép tăng dần theo cấp độ tướng."
+  }
+]

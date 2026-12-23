@@ -1,0 +1,38 @@
+[
+  {
+    "id": "badge1724",
+    "slug": "thanh-khoi-nguyen",
+    "name": "Thành Khởi Nguyên",
+    "suitableFor": "Tất cả các dạng tướng",
+    "description": "Có năng lực sáng tạo và khoa học kỹ thuật bậc nhất.",
+    "color": "#3DD6F5",
+    "background": "/aov/runes/bg/thanh-khoi-nguyen.jpg"
+  },
+  {
+    "id": "badge1723",
+    "slug": "thap-quang-minh",
+    "name": "Tháp Quang Minh",
+    "suitableFor": "Xạ thủ, Pháp sư",
+    "description": "Đã trải qua Thánh quang tẩy lễ",
+    "color": "#F5C542",
+    "background": "/aov/runes/bg/thap-quang-minh.jpg"
+  },
+  {
+    "id": "badge1722",
+    "slug": "vuc-hon-mang",
+    "name": "Vực Hỗn Mang",
+    "suitableFor": "Đấu sỹ, Sát thủ",
+    "description": "Gồm các lĩnh chủ Vực hỗn mang",
+    "color": "#E5484D",
+    "background": "/aov/runes/bg/vuc-hon-mang.jpg"
+  },
+  {
+    "id": "badge1718",
+    "slug": "rung-nguyen-sinh",
+    "name": "Rừng Nguyên Sinh",
+    "suitableFor": "Hỗ trợ, Đỡ đòn",
+    "description": "Được bảo vệ bởi sức mạnh rừng sâu",
+    "color": "#22C55E",
+    "background": "/aov/runes/bg/rung-nguyen-sinh.jpg"
+  }
+]
