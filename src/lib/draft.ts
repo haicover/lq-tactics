@@ -69,6 +69,14 @@ export function getUsedChampionIds(state: DraftStateData): Set<string> {
   return used;
 }
 
+export interface TeamCompositionMetrics {
+  physical: number; // 0..100
+  magic: number; // 0..100
+  tankiness: number; // 0..100
+  cc: number; // 0..100
+  mobility: number; // 0..100
+}
+
 export interface TeamEvaluation {
   side: TeamSide;
   score: number; // 0..100
@@ -77,6 +85,9 @@ export interface TeamEvaluation {
   missingRoles: Role[];
   duplicateRoles: Role[];
   missingTags: ChampionTag[];
+  strengths: string[];
+  warnings: string[];
+  metrics: TeamCompositionMetrics;
   summary: string;
 }
 
@@ -90,22 +101,69 @@ export function evaluateTeam(side: TeamSide, pickIds: (string | null)[]): TeamEv
   const tagSet = new Set<ChampionTag>();
 
   let rawPoints = 0;
+  let physPts = 0;
+  let magPts = 0;
+  let tankPts = 0;
+  let ccPts = 0;
+  let mobPts = 0;
+
   for (const champ of champs) {
     rawPoints += TIER_META[champ.tier].score;
     tierCounts[champ.tier] += 1;
     roleCountMap.set(champ.role, (roleCountMap.get(champ.role) ?? 0) + 1);
-    for (const tag of champ.tags ?? []) {
-      tagSet.add(tag);
-    }
+    const tags = champ.tags ?? [];
+    for (const tag of tags) tagSet.add(tag);
+
+    if (tags.includes("Xạ thủ")) physPts += 35;
+    if (tags.includes("Đấu sĩ")) { physPts += 24; tankPts += 20; ccPts += 14; }
+    if (tags.includes("Sát thủ")) { physPts += 22; mobPts += 36; }
+    if (tags.includes("Pháp sư")) { magPts += 38; ccPts += 20; }
+    if (tags.includes("Đỡ đòn")) { tankPts += 38; ccPts += 28; }
+    if (tags.includes("Trợ thủ")) { tankPts += 18; ccPts += 26; }
+    if (champ.role === "Jungle") mobPts += 16;
+    if (champ.role === "Mid") magPts += 12;
   }
 
+  const clamp = (v: number) => Math.max(10, Math.min(100, Math.round(v)));
+  const metrics: TeamCompositionMetrics = {
+    physical: clamp(physPts),
+    magic: clamp(magPts),
+    tankiness: clamp(tankPts),
+    cc: clamp(ccPts),
+    mobility: clamp(mobPts),
+  };
+
   const maxPoints = 20; // 5 x S(4)
-  const score = Math.round((rawPoints / maxPoints) * 100);
+  let score = Math.round((rawPoints / maxPoints) * 100);
   const missingRoles = ROLES.filter((role) => !roleCountMap.has(role));
   const duplicateRoles = ROLES.filter((role) => (roleCountMap.get(role) ?? 0) > 1);
 
   const keyTags: ChampionTag[] = ["Sát thủ", "Đỡ đòn", "Pháp sư", "Xạ thủ"];
   const missingTags = keyTags.filter((tag) => !tagSet.has(tag));
+
+  const strengths: string[] = [];
+  const warnings: string[] = [];
+
+  if (tierCounts.S >= 3) strengths.push(`Sở hữu ${tierCounts.S} tướng Tier S`);
+  if (missingRoles.length === 0) {
+    strengths.push("Đủ 5 vai trò tròn bài");
+    score = Math.min(100, score + 6);
+  }
+  if (metrics.physical >= 55 && metrics.magic >= 45) {
+    strengths.push("Cân bằng sát thương Vật lý & Phép");
+  }
+  if (metrics.tankiness >= 55) strengths.push("Tuyến trước chống chịu vững");
+  if (metrics.cc >= 60) strengths.push("Khống chế giao tranh tốt");
+
+  if (metrics.physical < 45) warnings.push("Thiếu sát thương vật lý / phá trụ");
+  if (metrics.magic < 35) warnings.push("Thiếu sát thương phép");
+  if (metrics.tankiness < 40) warnings.push("Thiếu tướng đỡ đòn tuyến trước");
+  if (metrics.cc < 40) warnings.push("Ít kỹ năng khống chế mở combat");
+  if (missingTags.includes("Sát thủ")) warnings.push("Thiếu sát thủ bắt lẻ tuyến sau");
+  if (duplicateRoles.length > 0) {
+    warnings.push(`Trùng vai trò ${duplicateRoles.join("/")}`);
+    score = Math.max(0, score - duplicateRoles.length * 4);
+  }
 
   const teamName = side === "blue" ? "Blue" : "Red";
   const strength =
@@ -143,6 +201,9 @@ export function evaluateTeam(side: TeamSide, pickIds: (string | null)[]): TeamEv
     missingRoles,
     duplicateRoles,
     missingTags,
+    strengths,
+    warnings,
+    metrics,
     summary,
   };
 }

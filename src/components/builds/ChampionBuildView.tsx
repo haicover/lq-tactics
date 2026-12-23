@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { formatBuildForCopy } from "@/lib/copy-build";
 import { getChampion, hasCompleteBuild } from "@/lib/data";
+import { UPDATED_CHAMPION_MAP } from "@/data/meta-insights";
 import { useFavoritesStore } from "@/stores/favorites";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { RoleBadge } from "@/components/champion/RoleBadge";
@@ -35,6 +36,7 @@ export function ChampionBuildView({
   }, []);
 
   const ready = hasCompleteBuild(champion);
+  const updateInfo = UPDATED_CHAMPION_MAP[champion.id];
   const firstBuild = champion.builds?.[0];
   const isFirstFav =
     hydrated &&
@@ -73,6 +75,20 @@ export function ChampionBuildView({
               {champion.meta && (
                 <span className="rounded-full border border-[#E5484D]/50 bg-[#E5484D]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#F87171] uppercase">
                   Meta
+                </span>
+              )}
+              {updateInfo && (
+                <span
+                  className={cn(
+                    "rounded-full border px-2.5 py-0.5 text-[11px] font-bold uppercase",
+                    updateInfo.kind === "buff"
+                      ? "border-emerald-400/50 bg-emerald-500/20 text-emerald-300"
+                      : updateInfo.kind === "nerf"
+                        ? "border-[#E5484D]/50 bg-[#E5484D]/20 text-[#FCA5A5]"
+                        : "border-[#3DD6F5]/50 bg-[#3DD6F5]/20 text-[#3DD6F5]"
+                  )}
+                >
+                  Mới cập nhật · {updateInfo.label}
                 </span>
               )}
             </div>

@@ -1,4 +1,5 @@
 import { TIER_META } from "@/data/roles";
+import { UPDATED_CHAMPION_MAP } from "@/data/meta-insights";
 import type { Champion } from "@/types";
 import { cn } from "@/lib/utils";
 import { RoleBadge } from "./RoleBadge";
@@ -21,6 +22,7 @@ interface ChampionCardViewProps {
   showTier?: boolean;
   disabled?: boolean;
   crossed?: boolean;
+  showUpdated?: boolean;
   className?: string;
 }
 
@@ -31,10 +33,18 @@ export function ChampionCardView({
   showTier = true,
   disabled = false,
   crossed = false,
+  showUpdated = true,
   className,
 }: ChampionCardViewProps) {
   const s = CARD_SIZE_MAP[size];
   const tierColor = TIER_META[champion.tier].color;
+  const updateInfo = showUpdated ? UPDATED_CHAMPION_MAP[champion.id] : undefined;
+  const updateBg =
+    updateInfo?.kind === "buff"
+      ? "bg-emerald-500 text-[#0F1420]"
+      : updateInfo?.kind === "nerf"
+        ? "bg-[#E5484D] text-white"
+        : "bg-[#3DD6F5] text-[#0F1420]";
 
   return (
     <span
@@ -72,6 +82,17 @@ export function ChampionCardView({
             size="xs"
             className="absolute top-1 right-1"
           />
+        )}
+
+        {updateInfo && size !== "sm" && !crossed && (
+          <span
+            className={cn(
+              "absolute top-1 left-1 rounded px-1 py-px text-[8px] font-extrabold tracking-wide uppercase shadow-sm",
+              updateBg
+            )}
+          >
+            {updateInfo.label}
+          </span>
         )}
 
         {crossed && (

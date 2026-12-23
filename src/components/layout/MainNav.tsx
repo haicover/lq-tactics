@@ -9,6 +9,8 @@ export const NAV_ITEMS = [
   { href: "/loi-choi", label: "Lối chơi" },
   { href: "/trang-bi", label: "Trang bị" },
   { href: "/phu-hieu", label: "Phù hiệu" },
+  { href: "/cong-cu", label: "Công cụ" },
+  { href: "/meta", label: "Meta" },
 ];
 
 interface MainNavProps {

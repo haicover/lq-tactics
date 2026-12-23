@@ -8,6 +8,7 @@ import {
   Shield,
   Sparkles,
   Swords,
+  Wrench,
 } from "lucide-react";
 import { champions, items, runes } from "@/lib/data";
 import { META_SOURCE, META_UPDATED } from "@/data/meta";
@@ -43,6 +44,20 @@ const QUICK_LINKS = [
     desc: "Bảng phù hiệu gồm nhánh chính và 3 nhánh phụ chi tiết cho từng tướng phổ biến.",
     icon: Sparkles,
     accent: "#B794F6",
+  },
+  {
+    href: "/cong-cu",
+    title: "Counter-Pick & Công cụ",
+    desc: "Gợi ý khắc chế tướng địch, kiểm tra độ ăn ý bộ đôi, so sánh trang bị và quay tướng ngẫu nhiên.",
+    icon: Wrench,
+    accent: "#22C55E",
+  },
+  {
+    href: "/meta",
+    title: "Patch Notes & Meta",
+    desc: "Tóm tắt buff/nerf mới nhất, thống kê tỷ lệ Pick/Ban/Win và biểu đồ lịch sử biến động tier.",
+    icon: Flame,
+    accent: "#F59E0B",
   },
 ];
 
@@ -120,7 +135,7 @@ export function HomeView() {
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {QUICK_LINKS.map((item) => {
             const Icon = item.icon;
             return (
