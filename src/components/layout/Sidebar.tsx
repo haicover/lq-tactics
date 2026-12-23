@@ -12,7 +12,7 @@ export function Sidebar() {
   return (
     <aside
       aria-label="Lọc theo vị trí"
-      className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-60 shrink-0 flex-col border-r border-[#2A3145] bg-[#0F1420]/75 px-3 py-5 backdrop-blur-sm lg:flex"
+      className="sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 flex-col overflow-y-auto border-r border-[#2A3145] bg-[#0F1420]/75 px-3 py-5 backdrop-blur-sm supports-[height:100dvh]:h-[calc(100dvh-4rem)] xl:flex 2xl:w-64"
     >
       <div className="mb-3 flex items-center justify-between px-2">
         <h2 className="font-heading flex items-center gap-1.5 text-sm font-bold tracking-[0.12em] text-slate-300 uppercase">

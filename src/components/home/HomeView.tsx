@@ -72,7 +72,7 @@ export function HomeView() {
   return (
     <div className="flex flex-col gap-8">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#2A3145] bg-gradient-to-br from-[#1A1F2E] via-[#141926] to-[#0F1420] p-6 shadow-2xl sm:p-10">
+      <section className="relative overflow-hidden rounded-2xl border border-[#2A3145] bg-gradient-to-br from-[#1A1F2E] via-[#141926] to-[#0F1420] p-5 shadow-2xl sm:p-8 lg:p-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#F5C542]/12 blur-3xl"

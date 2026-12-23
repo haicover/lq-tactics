@@ -158,7 +158,7 @@ export function TeamPanel({
               >
                 <div
                   className={cn(
-                    "relative size-[80px] shrink-0 overflow-hidden rounded-[12px] bg-[#0F1420]",
+                    "relative size-[60px] shrink-0 overflow-hidden rounded-[12px] bg-[#0F1420] sm:size-[76px]",
                     champ
                       ? isBlue
                         ? "border-2 border-[#3DD6F5]/80"

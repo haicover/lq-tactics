@@ -99,6 +99,20 @@
   html {
     scroll-padding-top: 84px;
     color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
   }
 
   [id] {
@@ -115,8 +129,84 @@
       radial-gradient(ellipse at top, #1A1F2E 0%, #0F1420 65%);
     background-size: 40px 40px, 40px 40px, 100% 100%;
     background-attachment: fixed;
+    min-height: 100vh;
     min-height: 100dvh;
     overflow-x: hidden;
+  }
+
+  /* iOS/Android cũ giật khi background fixed -> chỉ bật trên màn lớn */
+  @media (max-width: 1023px) {
+    body {
+      background-attachment: scroll;
+    }
+  }
+}
+
+/* Tiêu đề trang co giãn mượt từ 320px tới 2560px */
+.page-title {
+  font-size: 1.75rem;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+/* Chừa chỗ cho thanh điều hướng dưới trên điện thoại (kể cả tai thỏ / home bar) */
+.pb-mobile-nav {
+  padding-bottom: 76px;
+  padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .pb-mobile-nav {
+    padding-bottom: 0;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Thanh cuộn mảnh, đồng bộ theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2A3145 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #2A3145;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -131,11 +221,18 @@
     background-color 200ms ease;
 }
 
-.card-hover:hover {
-  transform: scale(1.02);
+/* Chỉ phóng to khi có chuột thật, tránh "dính hover" trên màn cảm ứng */
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover {
+    transform: scale(1.02);
+    border-color: rgba(245, 197, 66, 0.55);
+    box-shadow: 0 10px 30px -12px rgba(245, 197, 66, 0.22),
+      0 8px 24px -12px rgba(0, 0, 0, 0.65);
+  }
+}
+
+.card-hover:active {
   border-color: rgba(245, 197, 66, 0.55);
-  box-shadow: 0 10px 30px -12px rgba(245, 197, 66, 0.22),
-    0 8px 24px -12px rgba(0, 0, 0, 0.65);
 }
 
 .tactical-panel {

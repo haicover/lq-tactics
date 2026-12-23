@@ -33,7 +33,7 @@ export function MobileDrawer() {
             variant="outline"
             size="icon"
             aria-label="Mở menu"
-            className="border-[#2A3145] bg-[#1A1F2E] text-slate-200 hover:border-[#F5C542]/50 hover:text-[#F5C542] lg:hidden"
+            className="size-10 border-[#2A3145] bg-[#1A1F2E] text-slate-200 hover:border-[#F5C542]/50 hover:text-[#F5C542] xl:hidden"
           />
         }
       >
@@ -42,7 +42,7 @@ export function MobileDrawer() {
 
       <SheetContent
         side="right"
-        className="w-[300px] border-l border-[#2A3145] bg-[#0F1420] p-0 text-slate-100 sm:max-w-[320px]"
+        className="w-[86vw] max-w-[340px] border-l border-[#2A3145] bg-[#0F1420] p-0 text-slate-100 sm:max-w-[340px]"
       >
         <SheetHeader className="border-b border-[#2A3145] px-4 py-3.5 text-left">
           <SheetTitle className="sr-only">Menu LQ Tactics</SheetTitle>
@@ -52,7 +52,7 @@ export function MobileDrawer() {
           <Logo onClick={() => setOpen(false)} />
         </SheetHeader>
 
-        <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-4">
+        <div className="safe-bottom flex flex-1 flex-col gap-5 overflow-y-auto p-4">
           <div className="md:hidden">
             <ChampionSearch
               enableShortcut={false}
@@ -61,7 +61,7 @@ export function MobileDrawer() {
           </div>
 
           <Link
-            href="/ban-pick#tier-list"
+            href="/meta"
             onClick={() => setOpen(false)}
             className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F5C542] to-[#E5A924] px-4 py-2.5 text-sm font-bold text-[#0F1420] shadow-md"
           >

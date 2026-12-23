@@ -6,11 +6,11 @@ import { motion } from "framer-motion";
 import { BookOpen, Sparkles, Swords, Users } from "lucide-react";
 import { champions, getChampion, items, runes } from "@/lib/data";
 import { useRoleFilterStore } from "@/stores/role-filter";
+import { SegmentedTabs, type SegmentedTabItem } from "@/components/ui/segmented-tabs";
 import { ChampionPicker } from "./ChampionPicker";
 import { ChampionBuildView } from "./ChampionBuildView";
 import { ItemCatalog } from "./ItemCatalog";
 import { RuneCatalog } from "./RuneCatalog";
-import { cn } from "@/lib/utils";
 
 interface BuildExplorerProps {
   focus?: "items" | "runes";
@@ -43,54 +43,42 @@ export function BuildExplorer({ focus = "items" }: BuildExplorerProps) {
     router.replace(`${pathname}?${nextParams.toString()}`, { scroll: false });
   };
 
+  const modeTabs: readonly SegmentedTabItem<"champion" | "catalog">[] = [
+    {
+      id: "champion",
+      label:
+        focus === "runes"
+          ? `Phù hiệu theo tướng (${champions.length})`
+          : `Build theo tướng (${champions.length})`,
+      shortLabel: focus === "runes" ? `Theo tướng (${champions.length})` : `Tướng (${champions.length})`,
+      icon: Users,
+    },
+    {
+      id: "catalog",
+      label:
+        focus === "runes"
+          ? `Hệ thống 4 Thế lực (${runes.length})`
+          : `Kho trang bị AOV (${items.length})`,
+      shortLabel:
+        focus === "runes" ? `4 Thế lực (${runes.length})` : `Trang bị (${items.length})`,
+      icon: focus === "runes" ? Sparkles : Swords,
+    },
+  ];
+
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4 sm:gap-5">
       {/* Mode Switcher */}
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#2A3145] bg-[#1A1F2E]/90 p-1.5 w-fit">
-        <button
-          type="button"
-          onClick={() => setMode("champion")}
-          className={cn(
-            "inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all sm:text-sm",
-            mode === "champion"
-              ? "bg-[#F5C542] text-[#0F1420] shadow-[0_0_16px_rgba(245,197,66,0.28)]"
-              : "text-slate-300 hover:bg-[#222839] hover:text-white"
-          )}
-        >
-          <Users className="size-4" aria-hidden="true" />
-          <span>
-            {focus === "runes"
-              ? `Phù hiệu theo tướng (${champions.length})`
-              : `Build theo tướng (${champions.length})`}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setMode("catalog")}
-          className={cn(
-            "inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all sm:text-sm",
-            mode === "catalog"
-              ? "bg-[#3DD6F5] text-[#0F1420] shadow-[0_0_16px_rgba(61,214,245,0.28)]"
-              : "text-slate-300 hover:bg-[#222839] hover:text-white"
-          )}
-        >
-          {focus === "runes" ? (
-            <>
-              <Sparkles className="size-4" aria-hidden="true" />
-              <span>Hệ thống 4 Thế lực ({runes.length})</span>
-            </>
-          ) : (
-            <>
-              <Swords className="size-4" aria-hidden="true" />
-              <span>Kho trang bị AOV ({items.length})</span>
-            </>
-          )}
-        </button>
-
-        <span className="hidden items-center gap-1 px-2 text-[11px] text-slate-400 md:inline-flex">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <SegmentedTabs
+          items={modeTabs}
+          value={mode}
+          onChange={setMode}
+          accent={mode === "catalog" ? "cyan" : "gold"}
+          ariaLabel="Chế độ tra cứu"
+        />
+        <span className="hidden items-center gap-1.5 text-xs text-slate-400 md:inline-flex">
           <BookOpen className="size-3.5 text-[#F5C542]" aria-hidden="true" />
-          <span>Đầy đủ 100% tướng</span>
+          <span>Đầy đủ 100% tướng & ảnh gốc Garena</span>
         </span>
       </div>
 

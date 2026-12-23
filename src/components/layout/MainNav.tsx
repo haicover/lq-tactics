@@ -30,7 +30,7 @@ export function MainNav({ className }: MainNavProps) {
             key={item.href}
             href={item.href}
             className={cn(
-              "relative inline-flex h-16 items-center px-3 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[#F5C542]",
+              "relative inline-flex h-16 items-center px-2.5 text-sm font-medium whitespace-nowrap 2xl:px-3.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-[#F5C542]",
               isActive
                 ? "text-[#F5C542]"
                 : "text-slate-300 hover:text-white"

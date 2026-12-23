@@ -42,7 +42,7 @@ export function ChampionDetailModal() {
     >
       <DialogContent
         showCloseButton
-        className="flex max-h-[90vh] w-[calc(100%-1.5rem)] max-w-[720px] flex-col gap-0 overflow-hidden rounded-2xl border border-[#2A3145] bg-[#0F1420] p-0 text-slate-100 shadow-2xl ring-0 sm:max-w-[720px]"
+        className="flex max-h-[92vh] w-[calc(100%-1rem)] max-w-[720px] flex-col gap-0 overflow-hidden rounded-2xl border border-[#2A3145] bg-[#0F1420] p-0 text-slate-100 shadow-2xl ring-0 supports-[max-height:90dvh]:max-h-[90dvh] sm:w-[calc(100%-2rem)] sm:max-w-[720px]"
       >
         {champion && (
           <>

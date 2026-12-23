@@ -5,7 +5,7 @@ import { META_SOURCE, META_UPDATED, SOURCE_URL } from "@/data/meta";
 export function Footer() {
   return (
     <footer className="mt-10 border-t border-[#2A3145] bg-[#0F1420]/90">
-      <div className="mx-auto flex max-w-[1600px] flex-col gap-3 px-4 py-6 text-xs text-slate-400 sm:px-6 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex w-full max-w-[1760px] flex-col gap-3 px-3 py-6 text-xs leading-relaxed text-slate-400 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>
             Dữ liệu tham khảo, meta cập nhật{" "}

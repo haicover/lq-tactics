@@ -82,34 +82,36 @@ export function DraftEvaluation({ blue, red }: DraftEvaluationProps) {
             return (
               <div
                 key={row.key}
-                className="grid grid-cols-[1fr_130px_1fr] items-center gap-3 text-xs sm:grid-cols-[1fr_160px_1fr]"
+                className="flex flex-col gap-1.5 sm:grid sm:grid-cols-[1fr_160px_1fr] sm:items-center sm:gap-3"
               >
-                <div className="flex items-center justify-end gap-2">
-                  <span className="font-heading text-sm font-bold text-[#3DD6F5] tabular-nums">
-                    {bVal}
-                  </span>
-                  <div className="flex h-2 w-full max-w-[160px] justify-end overflow-hidden rounded-full bg-[#222839]">
-                    <div
-                      style={{ width: `${bVal}%` }}
-                      className="rounded-full bg-[#3DD6F5] transition-all duration-500"
-                    />
-                  </div>
-                </div>
-
-                <span className="text-center text-[11px] font-semibold text-slate-200">
+                <span className="text-center text-[11px] font-semibold text-slate-200 sm:order-2">
                   {row.label}
                 </span>
 
-                <div className="flex items-center gap-2">
-                  <div className="flex h-2 w-full max-w-[160px] overflow-hidden rounded-full bg-[#222839]">
-                    <div
-                      style={{ width: `${rVal}%` }}
-                      className="rounded-full bg-[#E5484D] transition-all duration-500"
-                    />
+                <div className="grid grid-cols-2 items-center gap-3 sm:contents">
+                  <div className="flex items-center justify-end gap-2 sm:order-1">
+                    <span className="font-heading text-sm font-bold text-[#3DD6F5] tabular-nums">
+                      {bVal}
+                    </span>
+                    <div className="flex h-2 w-full max-w-[160px] justify-end overflow-hidden rounded-full bg-[#222839]">
+                      <div
+                        style={{ width: `${bVal}%` }}
+                        className="rounded-full bg-[#3DD6F5] transition-all duration-500"
+                      />
+                    </div>
                   </div>
-                  <span className="font-heading text-sm font-bold text-[#E5484D] tabular-nums">
-                    {rVal}
-                  </span>
+
+                  <div className="flex items-center gap-2 sm:order-3">
+                    <div className="flex h-2 w-full max-w-[160px] overflow-hidden rounded-full bg-[#222839]">
+                      <div
+                        style={{ width: `${rVal}%` }}
+                        className="rounded-full bg-[#E5484D] transition-all duration-500"
+                      />
+                    </div>
+                    <span className="font-heading text-sm font-bold text-[#E5484D] tabular-nums">
+                      {rVal}
+                    </span>
+                  </div>
                 </div>
               </div>
             );
